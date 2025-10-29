@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Frank Sinatra Songs</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #16213e;
+        color: white;
+        padding: 20px;
+      }
+      h1 {
+        color: #f1c40f;
+      }
+      button {
+        margin: 5px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+      }
+      input {
+        padding: 5px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+      }
+      .song-item {
+        margin: 10px 0;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎶 Dashboard - Frank Sinatra Songs</h1>
+
+    <div>
+      <input type="text" id="newSong" placeholder="New Song Title" />
+      <button onclick="addSong()">Add Song</button>
+    </div>
+
+    <div id="songsList"></div>
+
+    <script>
+      const baseUrl = window.location.origin;
+
+      async function fetchSongs() {
+        const res = await fetch(baseUrl + "/songs");
+        const songs = await res.json();
+        const list = document.getElementById("songsList");
+        list.innerHTML = "";
+        songs.forEach((song, index) => {
+          const div = document.createElement("div");
+          div.className = "song-item";
+          div.innerHTML = `
+      <strong>${song}</strong>
+      <button onclick="editSong(${index})">Edit</button>
+      <button onclick="deleteSong(${index})">Delete</button>
+    `;
+          list.appendChild(div);
+        });
+      }
+
+      // إضافة أغنية
+      async function addSong() {
+        const title = document.getElementById("newSong").value;
+        if (!title) return alert("Enter a song title");
+        const res = await fetch(baseUrl + "/songs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title }),
+        });
+        document.getElementById("newSong").value = "";
+        fetchSongs();
+      }
+
+      // تعديل أغنية
+      async function editSong(index) {
+        const newTitle = prompt("Enter new title:");
+        if (!newTitle) return;
+        await fetch(`${baseUrl}/songs/${index}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: newTitle }),
+        });
+        fetchSongs();
+      }
+
+      // حذف أغنية
+      async function deleteSong(index) {
+        if (!confirm("Are you sure you want to delete this song?")) return;
+        await fetch(`${baseUrl}/songs/${index}`, { method: "DELETE" });
+        fetchSongs();
+      }
+
+      // عند تحميل الصفحة، اجلب الأغاني
+      fetchSongs();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frank Sinatra Info</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>🎤 Frank Sinatra API Explorer</h1>
+
+    <div class="buttons">
+      <button onclick="getRoute('/random_song')">🎵 Random Song</button>
+      <button onclick="getRoute('/birth_date')">📅 Birth Date</button>
+      <button onclick="getRoute('/birth_city')">🏙️ Birth City</button>
+      <button onclick="getRoute('/wives')">💍 Wives</button>
+      <button onclick="openPicture()">🖼️ Picture</button>
+      <button onclick="getRoute('/public')">🌐 Public</button>
+    </div>
+
+    <div class="protected">
+      <h3>🔒 Protected Route</h3>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="getProtected()">Access Protected</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
